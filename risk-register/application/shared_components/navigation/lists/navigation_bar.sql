@@ -1,0 +1,129 @@
+prompt --application/shared_components/navigation/lists/navigation_bar
+begin
+--   Manifest
+--     LIST: Navigation Bar
+--   Manifest End
+wwv_flow_imp.component_begin (
+ p_version_yyyy_mm_dd=>'2026.03.30'
+,p_release=>'26.1.1'
+,p_default_workspace_id=>13144316281138660209
+,p_default_application_id=>217526
+,p_default_id_offset=>13725543862727633469
+,p_default_owner=>'WKSP_MANUELPORTOFOLIO'
+);
+wwv_flow_imp_shared.create_list(
+ p_id=>wwv_flow_imp.id(109358035567632419971)
+,p_name=>'Navigation Bar'
+,p_static_id=>'navigation-bar'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(109358351695308423041)
+,p_list_item_display_sequence=>30
+,p_list_item_link_text=>'About'
+,p_static_id=>'about'
+,p_list_item_icon=>'fa-question-circle-o'
+,p_list_text_02=>'icon-only'
+,p_required_patch=>wwv_flow_imp.id(109358038693858419981)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(109358352989056423042)
+,p_list_item_display_sequence=>60
+,p_list_item_link_text=>'About Page'
+,p_static_id=>'about-page'
+,p_list_item_link_target=>'f?p=&APP_ID.:10060:&APP_SESSION.::&DEBUG.:10060::'
+,p_list_item_icon=>'fa-info-circle-o'
+,p_parent_list_item_id=>wwv_flow_imp.id(109358351695308423041)
+,p_required_patch=>wwv_flow_imp.id(109358038693858419981)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(109358380490859424045)
+,p_list_item_display_sequence=>1
+,p_list_item_link_text=>'Account Settings'
+,p_static_id=>'account-settings'
+,p_list_item_link_target=>'f?p=&APP_ID.:20000:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-gear'
+,p_parent_list_item_id=>wwv_flow_imp.id(109358353314863423042)
+,p_required_patch=>wwv_flow_imp.id(109358374150184424037)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(109358353314863423042)
+,p_list_item_display_sequence=>70
+,p_list_item_link_text=>'&APP_USER.'
+,p_static_id=>'app-user'
+,p_list_item_link_target=>'#'
+,p_list_item_icon=>'fa-user'
+,p_list_text_02=>'has-username'
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(109358351458397423041)
+,p_list_item_display_sequence=>20
+,p_list_item_link_text=>'Feedback'
+,p_static_id=>'feedback'
+,p_list_item_link_target=>'f?p=&APP_ID.:10050:&APP_SESSION.::&DEBUG.:RP,10050:P10050_PAGE_ID:&APP_PAGE_ID.'
+,p_list_item_icon=>'fa-comment-o'
+,p_list_item_disp_cond_type=>'EXPRESSION'
+,p_list_item_disp_condition=>'apex_util.feedback_enabled'
+,p_list_item_disp_condition2=>'PLSQL'
+,p_list_text_02=>'icon-only'
+,p_required_patch=>wwv_flow_imp.id(109358038236663419981)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(109358351026039423040)
+,p_list_item_display_sequence=>10
+,p_list_item_link_text=>'Install App'
+,p_static_id=>'install-app'
+,p_list_item_link_target=>'#action$a-pwa-install'
+,p_list_item_icon=>'fa-cloud-download'
+,p_list_text_02=>'a-pwaInstall'
+,p_list_item_current_type=>'NEVER'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(109358352613912423042)
+,p_list_item_display_sequence=>50
+,p_list_item_link_text=>'---'
+,p_static_id=>'list_item'
+,p_list_item_link_target=>'separator'
+,p_parent_list_item_id=>wwv_flow_imp.id(109358351695308423041)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(109358353881609423042)
+,p_list_item_display_sequence=>80
+,p_list_item_link_text=>'---'
+,p_static_id=>'list_item-2'
+,p_list_item_link_target=>'separator'
+,p_list_item_disp_cond_type=>'USER_IS_NOT_PUBLIC_USER'
+,p_parent_list_item_id=>wwv_flow_imp.id(109358353314863423042)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(109358352204789423041)
+,p_list_item_display_sequence=>40
+,p_list_item_link_text=>'Page Help'
+,p_static_id=>'page-help'
+,p_list_item_link_target=>'f?p=&APP_ID.:10061:&APP_SESSION.::&DEBUG.::P10061_PAGE_ID:&APP_PAGE_ID.'
+,p_list_item_icon=>'fa-question-circle-o'
+,p_parent_list_item_id=>wwv_flow_imp.id(109358351695308423041)
+,p_list_text_02=>'icon-only'
+,p_required_patch=>wwv_flow_imp.id(109358038693858419981)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(109358354241307423043)
+,p_list_item_display_sequence=>90
+,p_list_item_link_text=>'Sign Out'
+,p_static_id=>'sign-out'
+,p_list_item_link_target=>'&LOGOUT_URL.'
+,p_list_item_icon=>'fa-sign-out'
+,p_list_item_disp_cond_type=>'USER_IS_NOT_PUBLIC_USER'
+,p_parent_list_item_id=>wwv_flow_imp.id(109358353314863423042)
+,p_list_item_current_type=>'TARGET_PAGE'
+);
+wwv_flow_imp.component_end;
+end;
+/
