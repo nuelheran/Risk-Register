@@ -57,37 +57,6 @@ To explore the full risk-management workflow across different roles, use any of 
 - **Universal Theme (Theme 42)** with a custom **liquid-glass** CSS/JS theme
 - Plugins: Heatmap Report (orclking), Colorful Inline Popup, jQuery Clockpicker & Timepicker
 
-## 📦 Repository Contents
-
-| File | Description |
-|---|---|
-| `risk-register.sql` | Full APEX application export (single file) — import this to install the app. |
-| `risk-register.zip` | Zipped application export archive. |
-| `seed_master_data.sql` | **Master data seed** — reference/master data (impact, likelihood, company, directorate, division, department, unit, categories, status, etc.). Safe to run once on a freshly-installed empty schema. |
-| `seed_demo_data.sql` | **Demo data seed** — fictional sample records (organization hierarchy, users, risks, KPIs, incidents) to populate the app for demonstration. |
-| `00_reset_before_seed.sql` | Utility to truncate seed tables and reset identity columns before re-seeding. |
-| `risk-register/` | Split APEX export (SQLcl project format) with `install.sql` as the entry point. |
-| `risk-register/application/pages/` | Page-level definitions (`page_00000.sql` … `page_08888.sql`). |
-| `risk-register/application/shared_components/` | Navigation, security, plugins, files, and workflow definitions. |
-| `risk-register/workspace/credentials/` | Push notification credentials. |
-
-## 🚀 Installation
-
-1. Log in to any **Oracle APEX 24.1+** workspace (e.g. a free workspace at [apex.oracle.com](https://apex.oracle.com)).
-2. **App Builder → Import** → choose `risk-register.sql` (File type: *Database Application*).
-3. Keep or override the App ID and parsing schema during install.
-4. Install the **Supporting Objects** when prompted — this creates the `XTD_PRTDV_*` tables, sequences, views, packages, and triggers automatically.
-5. Alternatively, install from the split export via **SQLcl**: `@risk-register/install.sql`.
-6. (Optional) Load the sample data in **SQL Workshop → SQL Scripts** (run in this order): `seed_master_data.sql` first, then `seed_demo_data.sql`. Use `00_reset_before_seed.sql` beforehand if you need to clear existing seed data and reset IDs.
-7. Create at least one workspace user and assign a role via **Administration → Manage User Access**, then open the app.
-
-### After import
-
-- **Master data:** load Company, Directorate, Division, Department, and Unit before entering risks.
-- **Email:** configure `APEX_MAIL` settings; on apex.oracle.com, mail only sends to your own verified address.
-- **Access control:** assign users an ACL role (Administrator / Risk Management / Unit Head / Supervisor / Contributor / Reader).
-- **Push notifications:** configure the PWA push credentials if the push feature will be used.
-
 ## 🗺 Main Pages
 
 | Page | Purpose |
